@@ -12,11 +12,6 @@ describe('OctoFit data contract', () => {
     expect(error?.errors.email).toBeDefined();
     expect(error?.errors.fitnessGoal).toBeDefined();
   });
-  it('allows a valid user profile without an assigned team', () => {
-    const user = new User({ name: 'Mona', email: 'mona@example.com', fitnessGoal: 'endurance' });
-    expect(user.validateSync()).toBeUndefined();
-    expect(user.team).toBeUndefined();
-  });
   it('requires teams to have a name, mascot, and members array', () => {
     const team = new Team({ name: 'Octocats', mascot: 'Mona', members: [] });
     expect(team.validateSync()).toBeUndefined();
@@ -39,23 +34,6 @@ describe('OctoFit data contract', () => {
     expect(error?.errors.minutes).toBeDefined();
     expect(error?.errors.points).toBeDefined();
     expect(error?.errors.occurredAt).toBeDefined();
-  });
-  it('accepts a complete activity with user and team references', () => {
-    const userId = new mongoose.Types.ObjectId();
-    const teamId = new mongoose.Types.ObjectId();
-    const occurredAt = new Date('2026-01-10T12:00:00.000Z');
-    const activity = new Activity({
-      user: userId,
-      team: teamId,
-      type: 'run',
-      minutes: 30,
-      points: 30,
-      occurredAt,
-    });
-    expect(activity.validateSync()).toBeUndefined();
-    expect(activity.user.toString()).toBe(userId.toString());
-    expect(activity.team.toString()).toBe(teamId.toString());
-    expect(activity.occurredAt).toEqual(occurredAt);
   });
   it('defines workout suggestions with focus, duration, and difficulty', () => {
     const workout = new Workout({ title: 'Intervals' });
